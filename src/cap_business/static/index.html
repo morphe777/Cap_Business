@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>{{app.name}}</title>
+<link rel="icon" href="/images/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/images/icon-512.png">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/app.js" type="module"></script>
+</head>
+<body data-view="{{view}}" data-version="{{version}}">
+<header>
+  <a class="brand" href="/" aria-label="{{app.name}}"><img src="/images/icon.svg" alt="" width="28" height="28"><span>{{app.name}}</span></a>
+  <nav id="tabs" aria-label="{{nav.pages}}"></nav>
+  <a id="switch" class="button"></a>
+</header>
+<div id="alert" class="alert" role="alert" hidden>
+  <div class="alert-text"><strong id="alert-title"></strong><span id="alert-detail"></span></div>
+  <div class="alert-actions">
+    <button id="alert-show" hidden>{{plan.show}}</button>
+    <button id="alert-previous" class="primary" hidden>{{plan.previous}}</button>
+    <button id="alert-dismiss">{{plan.dismiss}}</button>
+  </div>
+</div>
+<main id="main"></main>
+<footer>
+  <button id="news" class="link">{{app.name}} {{version}}<span id="commit"></span></button>
+  <button id="reload" class="pill" hidden>{{footer.new_version}}</button>
+  <span id="status" role="status"></span>
+  <button id="logout" class="link">{{nav.logout}}</button>
+</footer>
+<dialog id="news-dialog" aria-labelledby="news-title">
+  <h2 id="news-title">{{footer.news}}</h2>
+  <pre id="news-text"></pre>
+  <form method="dialog"><button>{{shell.close}}</button></form>
+</dialog>
+</body>
+</html>

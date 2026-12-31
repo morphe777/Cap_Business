@@ -1,0 +1,32 @@
+# Real data, secrets, personal files: never in Git (public repository)
+data/
+*.db
+*.db-*
+.env
+.env.*
+!.env.example
+
+# AI working files: private knowledge lives outside the repository
+CLAUDE.md
+docs/DECISIONS.md
+docs/specs/
+
+# Local follow-up files and audits
+.suivi/
+docs/audit/
+
+# Personal Claude Code settings and dev skill
+.claude/settings.local.json
+.claude/skills/
+
+# Build and dependencies (adjust to the stack)
+node_modules/
+dist/
+.venv/
+__pycache__/
+target/
+coverage/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/

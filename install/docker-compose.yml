@@ -1,0 +1,24 @@
+# Cap Business, behind an HTTPS reverse proxy on a private network. Never expose it to the internet.
+# The version is fixed on purpose: updating, or going back, is changing this line.
+services:
+  cap-business:
+    image: morphe777/cap-business:0.1.0
+    container_name: cap-business
+    restart: unless-stopped
+    # Owner of the data folder on the host.
+    user: "${CAP_USER:-1000:1000}"
+    # Nothing is written outside /data.
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    ports:
+      - "${CAP_HOST_PORT:-4660}:8000"
+    volumes:
+      # Create this folder first, or Docker creates it as root and the app refuses to start.
+      - ${CAP_DATA:-./data}:/data
+    environment:
+      CAP_PASSWORD: ${CAP_PASSWORD:?at least 12 characters}
+      CAP_MCP_TOKEN: ${CAP_MCP_TOKEN:?at least 32 characters, openssl rand -hex 32}

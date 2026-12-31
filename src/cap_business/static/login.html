@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{app.name}}</title>
+<link rel="icon" href="{{icon}}">
+<style nonce="{{nonce}}">/*css*/</style>
+</head>
+<body class="login">
+<form method="post" action="/login">
+  <img src="{{icon}}" alt="" width="56" height="56">
+  <h1>{{app.name}}</h1>
+  <label for="password">{{login.password}}</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+  <p class="refused" role="alert">{{message}}</p>
+  <button class="primary">{{login.submit}}</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Only what the image needs. Everything else stays out, data and secrets first.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!CHANGELOG.md
+!images
+!src
+**/__pycache__
